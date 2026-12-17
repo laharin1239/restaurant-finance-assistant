@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: namma-oota-finance-assistant
+    runtime: python
+    plan: 0.5c-512mb
+    region: singapore
+    numInstances: 1
+    buildCommand: pip install -r requirements.txt
+    startCommand: python web_service.py
+    healthCheckPath: /health
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_PUBLIC_ACCESS
+        value: "true"

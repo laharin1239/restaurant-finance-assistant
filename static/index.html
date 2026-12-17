@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Namma Oota — Finance desk</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Namma Oota Finance Desk">
+          <span class="brand-mark">NO</span>
+          <span><strong>namma oota</strong><small>finance desk</small></span>
+        </a>
+        <div class="workspace-label">YOUR WORKSPACE</div>
+        <div class="workspace-card">
+          <span class="status-dot"></span>
+          <div><strong>Restaurant group</strong><small>8 Bengaluru outlets</small></div>
+          <span class="more">···</span>
+        </div>
+        <div class="side-section">
+          <div class="workspace-label">ASK ABOUT</div>
+          <div class="side-link"><span>↗</span> Sales & outlets</div>
+          <div class="side-link"><span>◷</span> Payouts & settlements</div>
+          <div class="side-link"><span>▤</span> Vendors & payables</div>
+          <div class="side-link"><span>₹</span> Cash position</div>
+        </div>
+        <div class="sidebar-bottom">
+          <div class="snapshot">
+            <span class="snapshot-icon">▦</span>
+            <div><strong>Finance workbook</strong><small>Sep 1 — Nov 30, 2026</small></div>
+          </div>
+          <p>Answers are calculated from your source records, not a pre-written report.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark">NO</span><strong>namma oota</strong></div>
+          <div class="topbar-meta"><span class="live-dot"></span> Data through <strong>30 Nov 2026</strong><span class="divider"></span><span class="lock">Dummy data demo</span></div>
+        </header>
+
+        <section class="conversation" aria-live="polite">
+          <div class="intro" id="intro">
+            <div class="eyebrow"><span class="spark">✳</span> YOUR FINANCE, ON CALL</div>
+            <h1>Answers from your books.<br><span>What would you like to know?</span></h1>
+            <p>Ask in plain language. Answers are calculated from the books and show where each number came from.</p>
+            <div class="prompt-grid">
+              <button class="prompt" data-question="How much did Zomato pay us in October, and does it match our sales?"><span class="prompt-icon orange">↗</span><span><strong>Zomato in October</strong><small>Payouts vs sales</small></span><span class="arrow">↗</span></button>
+              <button class="prompt" data-question="Which vendors haven't we paid, and how much do we owe them?"><span class="prompt-icon blue">▤</span><span><strong>Unpaid vendors</strong><small>Outstanding balances</small></span><span class="arrow">↗</span></button>
+              <button class="prompt" data-question="Which outlet did best last month?"><span class="prompt-icon green">⌁</span><span><strong>Best outlet</strong><small>Last month's net sales</small></span><span class="arrow">↗</span></button>
+              <button class="prompt" data-question="Compare Zomato payouts to sales for each outlet in October. Which gap is biggest?"><span class="prompt-icon purple">⇄</span><span><strong>Find the biggest gap</strong><small>Outlet-by-outlet comparison</small></span><span class="arrow">↗</span></button>
+              <button class="prompt" data-question="What needs attention in this workbook?"><span class="prompt-icon orange">!</span><span><strong>What needs attention?</strong><small>Exceptions & messy records</small></span><span class="arrow">↗</span></button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <div id="typing" class="typing" hidden><span></span><span></span><span></span><label>Checking source records…</label></div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form id="chat-form" class="composer">
+            <label class="sr-only" for="question">Ask your finance question</label>
+            <textarea id="question" rows="1" maxlength="2000" placeholder="Ask a question about your business…" required></textarea>
+            <button type="submit" class="send" aria-label="Send question"><span>↑</span></button>
+          </form>
+          <div class="composer-note"><span>↳</span> Numbers link back to workbook records <span class="note-right">Answers use the 30 Nov 2026 snapshot</span></div>
+        </footer>
+      </main>
+    </div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
