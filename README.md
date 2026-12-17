@@ -2,6 +2,10 @@
 
 A small, local-first conversational finance assistant for the supplied dummy restaurant workbook. Ask a question in the browser or connect an allowlisted Telegram chat. The same deterministic calculation engine answers both; it does not send workbook data to an LLM or other analytics service.
 
+## Assignment submission
+
+The required submission is a **public GitHub repository** and a **screen recording** of at least three questions and answers. Hosting is optional: the assignment asks for a live bot link only **if you hosted it**. You can run and record the demo locally; no paid hosting account is needed to submit the required items.
+
 ## Run locally (Windows)
 
 Requires Python 3.10 or later. From this folder, in PowerShell:
@@ -24,11 +28,11 @@ $env:TELEGRAM_ALLOWED_CHAT_IDS = "your-chat-id"
 .\.venv\Scripts\python.exe telegram_bot.py
 ```
 
-The bot uses Telegram's HTTPS Bot API long polling, so the machine running it needs outbound internet access. Telegram receives the questions and answers sent through that channel. Never commit the bot token. For the hosted public demo, see the deployment steps below.
+The bot uses Telegram's HTTPS Bot API long polling, so the machine running it needs outbound internet access. Telegram receives the questions and answers sent through that channel. Never commit the bot token. If you choose to host publicly, see the optional Render steps below.
 
-## Host the public Telegram demo (Render)
+## Optional: host a public Telegram demo on Render (paid)
 
-The included `render.yaml` configures one always-on Render web service. It runs the browser demo and Telegram bot together; the health endpoint is `/health`. The bot is explicitly set to public-demo mode so reviewers can use it without you collecting their Telegram IDs. It only handles private chats, uses fixed local dummy data, and rate-limits each chat. Keep a single service instance: Telegram long polling must not run in two processes with the same bot token.
+This section is optional and is **not required by the assignment**. The included `render.yaml` configures one always-on Render web service. Render currently requires payment details for this plan; check the current price before proceeding. It runs the browser demo and Telegram bot together; the health endpoint is `/health`. The bot is explicitly set to public-demo mode so reviewers can use it without you collecting their Telegram IDs. It only handles private chats, uses fixed local dummy data, and rate-limits each chat. Keep a single service instance: Telegram long polling must not run in two processes with the same bot token.
 
 1. Push this project to a **public GitHub repository** (the workbook is assignment-provided dummy data). Do not push your bot token or create a `.env` file with secrets. `.gitignore` excludes local environments, `.env`, Python caches, and the ZIP.
 2. Sign in to [Render](https://render.com), choose **New → Blueprint**, and connect the GitHub repository containing `render.yaml`.
